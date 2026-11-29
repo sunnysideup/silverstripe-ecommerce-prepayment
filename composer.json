@@ -22,7 +22,12 @@
         }
     ],
     "require": {
-        "silverstripe/framework": "^6.0"
+        "php": "^8.3",
+        "silverstripe/framework": "^6.0",
+        "silverstripe/reports": "^6.0",
+        "sunnysideup/cms-edit-link-field": "^6",
+        "sunnysideup/cms-niceties": "^6",
+        "sunnysideup/ecommerce": "^6"
     },
     "autoload": {
         "psr-4": {
