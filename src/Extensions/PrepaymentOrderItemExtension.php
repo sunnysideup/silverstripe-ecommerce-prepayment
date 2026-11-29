@@ -2,12 +2,11 @@
 
 namespace Sunnysideup\EcommercePrepayment\Extensions;
 
-use SilverStripe\CMS\Model\SiteTree;
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\ORM\DataExtension;
 
-class PrepaymentOrderItemExtension extends DataExtension
+class PrepaymentOrderItemExtension extends Extension
 {
     private static $db = [
         'PrepaymentStatus' => 'Enum("' .
@@ -22,14 +21,15 @@ class PrepaymentOrderItemExtension extends DataExtension
         $owner = $this->getOwner();
         $product = $owner->Product();
         if($product) {
-            if($product->IsOnPresale()) {
+            if ($product->IsOnPresale()) {
                 $fullPriceAsMoney = $product->CalculatedPriceAsMoney();
                 $remainingAmountAsMoney = $product->getPostPresaleAmountAsMoney($owner->Quantity);
                 return '
                     <strong>Prepayment only.
                     Full price is ' . $fullPriceAsMoney->Nice() . ' per item.
                     <br />Remaining amount to be paid on arrival is ' . $remainingAmountAsMoney->Nice() . '.</strong>';
-            } elseif($product->IsPostPresale()) {
+            }
+            if ($product->IsPostPresale()) {
                 $amount = $product->getNextAmountForMember((int) $owner->Quantity);
                 if($amount !== null && (float) $amount !== (float) 0) {
                     $fullPriceAsMoney = $product->CalculatedPriceAsMoney();

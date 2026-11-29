@@ -2,10 +2,10 @@
 
 namespace Sunnysideup\EcommercePrepayment\Model;
 
+use Throwable;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Convert;
-use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Member;
@@ -33,6 +33,7 @@ class PrepaymentHolder extends DataObject
         $obj->write();
         return $obj;
     }
+
     public static function close_prepayment_holder(Order $order, BuyableModel $buyable, Member $member, float $amount)
     {
         $baseFilter = [
@@ -105,12 +106,13 @@ class PrepaymentHolder extends DataObject
                     ->send()
                 ;
             }
-        } catch (\Throwable $exception) {
+        } catch (Throwable) {
             // never block the order because the alert could not be sent.
         }
     }
 
     private static $table_name = 'PrepaymentHolder';
+
     private static $db = [
         'PrepaidAmountPaid' => 'Currency',
         'ClosingAmountPaid' => 'Currency',
@@ -136,6 +138,7 @@ class PrepaymentHolder extends DataObject
         'PrepaidAmountPaid' => true,
         'Completed' => true,
     ];
+
     private static $casting = [
         'LoginAndAddToCartLink' => 'Varchar',
         'ViewOrderLink' => 'Varchar',
