@@ -24,3 +24,4 @@ release.log
 
 # excluded themes
 /themes/sswebpack_engine_only
+.agents/
