@@ -25,9 +25,9 @@
         "php": "^8.3",
         "silverstripe/framework": "^6.0",
         "silverstripe/reports": "^6.0",
-        "sunnysideup/cms-edit-link-field": "^6",
-        "sunnysideup/cms-niceties": "^6",
-        "sunnysideup/ecommerce": "^6"
+        "sunnysideup/cms-edit-link-field": "dev-main",
+        "sunnysideup/cms-niceties": "dev-main",
+        "sunnysideup/ecommerce": "dev-main"
     },
     "autoload": {
         "psr-4": {
