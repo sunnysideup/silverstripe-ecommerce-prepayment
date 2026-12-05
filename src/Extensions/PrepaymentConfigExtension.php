@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\EcommercePrepayment\Extensions;
 
 use SilverStripe\Core\Extension;

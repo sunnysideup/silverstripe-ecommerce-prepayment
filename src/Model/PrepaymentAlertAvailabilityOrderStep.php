@@ -105,7 +105,7 @@ class PrepaymentAlertAvailabilityOrderStep extends OrderStep implements OrderSte
     /**
      * Allows the opportunity for the Order Step to add any fields to Order::getCMSFields.
      *
-     * @return \SilverStripe\Forms\FieldList
+     * @return FieldList
      */
     public function addOrderStepFields(FieldList $fields, Order $order, ?bool $nothingToDo = false)
     {
